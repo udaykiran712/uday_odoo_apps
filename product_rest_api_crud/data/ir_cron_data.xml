@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- noupdate: an administrator may tune interval / activation without an upgrade overwriting it. -->
+    <data noupdate="1">
+        <record id="ir_cron_product_rest_api_retry_queue" model="ir.cron">
+            <field name="name">Product REST API: Process Failed Retry Queue</field>
+            <field name="model_id" ref="model_product_rest_api_log"/>
+            <field name="state">code</field>
+            <field name="code">model._process_retry_queue()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+
+        <record id="ir_cron_product_rest_api_auto_pull" model="ir.cron">
+            <field name="name">Product REST API: Auto-Pull Updates from External API (GET)</field>
+            <field name="model_id" ref="product.model_product_template"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_auto_pull_synced_products()</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">15</field>
+            <field name="interval_type">minutes</field>
+            <field name="active" eval="True"/>
+        </record>
+    </data>
+</odoo>

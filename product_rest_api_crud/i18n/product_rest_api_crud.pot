@@ -1,0 +1,1437 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* product_rest_api_crud
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-04 05:37+0000\n"
+"PO-Revision-Date: 2026-11-04 05:37+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "\"%(name)s\" was %(what)s from the API (%(ms)s ms)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "\"%s\" already has the External ID %s. Use Update (PUT) instead."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "\"%s\" must be a finite number."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "\"%s\" was deleted in Odoo but the REST API call failed."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "\"%s\" was registered on the API with ID %s (%s ms)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "\"%s\" was removed from the API."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "\"%s\" was removed from the REST API."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "\"%s\" was saved in Odoo but NOT synchronized: %s"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "\"%s\" was synchronized with the REST API."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "\"%s\" was updated on the API (%s ms)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_rest_api_log.py:0
+msgid ""
+"%(done)s call(s) re-sent, %(skipped)s skipped (product paused, deleted or "
+"already synced)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+msgid "%(n)s log row(s) older than %(d)s day(s) deleted."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "%(ok)s product(s) synchronized, %(failed)s failed."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "%(ok)s remote record(s) deleted, %(failed)s failed."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "%s Connection Error"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "%s Failed (HTTP %s)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "%s more remaining: click again."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,help:product_rest_api_crud.field_product_rest_api_log__response_status
+msgid "0 means no HTTP answer (network error / timeout)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid ""
+"<i class=\"fa fa-check-circle fa-lg\" role=\"img\" title=\"Synced\" aria-label=\"Synced\"/>\n"
+"                    <strong>REST API</strong>\n"
+"                    <span class=\"badge text-bg-success\">Synced</span>"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid ""
+"<i class=\"fa fa-cloud fa-lg\" role=\"img\" title=\"Not synced\" aria-label=\"Not synced\"/>\n"
+"                    <strong>REST API</strong>\n"
+"                    <span class=\"badge text-bg-info\" invisible=\"rest_sync_status != 'not_synced'\">Not Synced</span>\n"
+"                    <span class=\"badge text-bg-secondary\" invisible=\"rest_sync_status != 'deleted'\">Deleted on API</span>\n"
+"                    <span>This product is not registered on the external REST API yet.</span>"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid ""
+"<i class=\"fa fa-exclamation-triangle fa-lg\" role=\"img\" title=\"Failed\" aria-label=\"Failed\"/>\n"
+"                    <strong>REST API</strong>\n"
+"                    <span class=\"badge text-bg-danger\">Sync Failed</span>"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid ""
+"<i class=\"fa fa-pause-circle fa-lg\" role=\"img\" title=\"Paused\" aria-label=\"Paused\"/>\n"
+"                    <strong>REST API</strong>\n"
+"                    <span class=\"badge text-bg-warning\">Sync Disabled (Paused)</span>\n"
+"                    <span>Changes are saved in Odoo only. No API call is made and the product is hidden from\n"
+"                        <code>/api/v1/products</code>.</span>"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid ""
+"<i class=\"fa fa-shield\" role=\"img\" aria-label=\"Privacy\"/>\n"
+"                                <strong> Data sent to this URL:</strong> product name, internal reference (SKU), sales price,\n"
+"                                <b>cost price</b>, type, category, barcode, active flag, Odoo ID and company name.\n"
+"                                The default URL is a <b>public demo service</b>: never use real company data with it."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid ""
+"<span class=\"badge text-bg-success\" invisible=\"not product_rest_inbound_token_set\">\n"
+"                                    <i class=\"fa fa-lock\" role=\"img\" aria-label=\"Configured\"/> Inbound token configured\n"
+"                                </span>\n"
+"                                <span class=\"badge text-bg-warning\" invisible=\"product_rest_inbound_token_set\">\n"
+"                                    <i class=\"fa fa-unlock\" role=\"img\" aria-label=\"Not configured\"/> No token: inbound write requests are refused\n"
+"                                </span>"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid ""
+"<strong><i class=\"fa fa-exclamation-triangle\" role=\"img\" aria-"
+"label=\"Error\"/> Last error</strong>"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_form
+msgid ""
+"<strong><i class=\"fa fa-exclamation-triangle\" role=\"img\" aria-"
+"label=\"Error\"/> This call failed.</strong>"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid ""
+"A scheduled job (every 15 minutes) reads the external API and updates "
+"changed products in Odoo."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_tree_view_inherit_rest_api_crud
+msgid "API ID"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_product__rest_api_log_count
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_template__rest_api_log_count
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "API Logs"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+msgid "API Logs Cleared"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_tree_view_inherit_rest_api_crud
+msgid "API Status"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_tree_view_inherit_rest_api_crud
+msgid "API Sync"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Already Registered"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_res_config_settings__product_rest_auto_create
+msgid "Auto-Create (POST) on Product Create"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_res_config_settings__product_rest_auto_unlink
+msgid "Auto-Delete (DELETE) on Product Delete"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_res_config_settings__product_rest_auto_pull
+msgid "Auto-Pull (GET) every 15 minutes"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Auto-Sync Finished"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Auto-Sync: %s Failed"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Auto-Sync: %s Successful"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Auto-Sync: DELETE Failed"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Auto-Sync: DELETE Successful"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_res_config_settings__product_rest_auto_write
+msgid "Auto-Update (PUT) on Product Edit"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Bulk Sync Finished"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "Bulk Tools & Logs"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid ""
+"Callers send <code>Authorization: Bearer &lt;token&gt;</code>. This token is independent of the\n"
+"                                outbound key and is never sent to the external API. It is not displayed in this form: use\n"
+"                                <i>Show / Copy Token</i>. Reading <code>/api/v1/products</code> also works for users logged in to Odoo."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "Clear Old API Logs Now"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,help:product_rest_api_crud.field_product_rest_api_log__product_tmpl_id
+msgid "Cleared (set null) when the product is deleted; the audit row is kept."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,help:product_rest_api_crud.field_res_config_settings__product_rest_api_url
+msgid "Collection endpoint of the external API (http:// or https://)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__company_id
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Company"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model,name:product_rest_api_crud.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+msgid "Connection Failed"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+msgid "Connection Successful"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Create on API (POST)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Create the product on the API (POST) first."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Created (POST): %(created)s | Failed: %(failed)s"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,help:product_rest_api_crud.field_res_config_settings__product_rest_api_key
+msgid ""
+"Credential of the EXTERNAL API. Sent as 'Authorization: Bearer <key>' with "
+"every outbound call and never accepted by Odoo's own inbound endpoints."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_template__rest_last_method__delete
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "DELETE"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_rest_api_log__method__delete
+msgid "DELETE (Delete)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "DELETE Successful"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Day"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "Delete all API log rows older than the retention period?"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Delete from API (DELETE)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid ""
+"Delete the remote record (DELETE) after a product is deleted in Odoo. The "
+"manual 'Delete from API (DELETE)' button is then hidden."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid ""
+"Delete the remote record on the external API? The Odoo product is NOT "
+"deleted."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Deleted Product"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_template__rest_sync_status__deleted
+msgid "Deleted on API"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__direction
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Direction"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "Disable Inbound Writes"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_token_dialog
+msgid "Done"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_product__rest_sync_enabled
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_template__rest_sync_enabled
+msgid "Enable REST API Sync"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__endpoint_url
+msgid "Endpoint URL"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid ""
+"Endpoints exposed by Odoo itself: /api/v1/products and /api/v1/products/<id>"
+" (GET, POST, PUT, DELETE)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__error_message
+msgid "Error Details"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.actions.act_window,help:product_rest_api_crud.product_rest_api_log_action
+msgid ""
+"Every POST, GET, PUT and DELETE made by (or to) Odoo for a product is recorded here with its\n"
+"                JSON payload, HTTP status and latency."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Every enabled product already has an External API ID."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_product__rest_external_id
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__external_id
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_template__rest_external_id
+msgid "External API ID"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "External REST API (Outbound)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_rest_api_log__state__failed
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Failed"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Filled automatically after POST"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_template__rest_last_method__get
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "GET"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "GET (Bulk Pull) Finished"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "GET (Pull)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "GET (Pull) Successful"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_rest_api_log__method__get
+msgid "GET (Read)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "Generate Token"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid ""
+"Generate a new Inbound API Token? The current token (if any) stops working "
+"immediately."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Group By"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+msgid "HTTP %(code)s from %(url)s in %(ms)s ms."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+msgid "HTTP %(code)s from %(url)s: %(body)s"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "HTTP 4xx"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "HTTP 5xx"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__method
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "HTTP Method"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__response_status
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "HTTP Status Code"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__id
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "ID"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,help:product_rest_api_crud.field_product_product__rest_external_id
+#: model:ir.model.fields,help:product_rest_api_crud.field_product_template__rest_external_id
+msgid ""
+"Identifier returned by the external REST API when the product was registered"
+" (POST)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_rest_api_log__direction__inbound
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Inbound (API → Odoo)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_res_config_settings__product_rest_inbound_token_set
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_token_dialog
+msgid "Inbound API Token"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_res_config_settings__product_rest_inbound_token_display
+msgid "Inbound API Token Value"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_res_config_settings__product_rest_log_retention_days
+msgid "Keep API Logs (days)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Last 7 Days"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_tree_view_inherit_rest_api_crud
+msgid "Last API Call"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_tree_view_inherit_rest_api_crud
+msgid "Last API Sync"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_product__rest_last_response
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_template__rest_last_response
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Last External API JSON Response"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_product__rest_last_method
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_template__rest_last_method
+msgid "Last HTTP Method"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Last Operation"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_product__rest_error_message
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_template__rest_error_message
+msgid "Last REST API Error"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_product__rest_last_sync_date
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_template__rest_last_sync_date
+msgid "Last Sync Date"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,help:product_rest_api_crud.field_product_product__rest_last_response
+#: model:ir.model.fields,help:product_rest_api_crud.field_product_template__rest_last_response
+msgid ""
+"Last successful JSON snapshot exchanged with the API (also served by "
+"/api/v1/products)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__duration_ms
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_list
+msgid "Latency (ms)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Missing External ID"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Network Errors (no answer)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+msgid "New Inbound API Token"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+msgid "No Inbound Token"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.actions.act_window,help:product_rest_api_crud.product_rest_api_log_action
+msgid "No REST API call logged yet"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "No active synced product was found."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "No enabled product is registered on the API."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_form
+msgid "No request body."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_form
+msgid "No response body."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "No response yet. Use one of the API buttons above."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_template__rest_sync_status__not_synced
+msgid "Not Synced"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+msgid "Nothing Purged"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Nothing to Pull"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_rest_api_log.py:0
+msgid "Nothing to Retry"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Nothing to Show"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Nothing to Sync"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,help:product_rest_api_crud.field_product_rest_api_log__retry_count
+msgid "Number of automatic/manual retries that led to this row (stops at 3)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "Odoo REST API (Inbound)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,help:product_rest_api_crud.field_res_config_settings__product_rest_log_retention_days
+msgid ""
+"Older audit rows are purged by the retry-queue cron. 0 keeps them forever."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_rest_api_log.py:0
+msgid "Only failed outbound calls can be retried."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,help:product_rest_api_crud.field_res_config_settings__product_rest_inbound_token_display
+msgid ""
+"Only used by the token dialog (Show / Copy Token); it is not part of the "
+"Settings form."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "Optional"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_rest_api_log__direction__outbound
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Outbound (Odoo → API)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_res_config_settings__product_rest_api_key
+msgid "Outbound API Key / Bearer Token"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_template__rest_last_method__post
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "POST"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_rest_api_log__method__post
+msgid "POST (Create)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "POST (Create) Successful"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_template__rest_last_method__put
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "PUT"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_rest_api_log__method__put
+msgid "PUT (Update)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "PUT (Update) Successful"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_rest_api_log__state__pending
+msgid "Pending"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+msgid "Press \"Generate Token\" to create one."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model,name:product_rest_api_crud.model_product_template
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__product_tmpl_id
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Product"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__product_name
+msgid "Product Name"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "Product REST API CRUD Integration"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.actions.act_window,name:product_rest_api_crud.product_rest_api_log_action
+msgid "Product REST API Logs"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model,name:product_rest_api_crud.model_product_rest_api_log
+msgid "Product REST API Transaction Log"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.actions.server,name:product_rest_api_crud.ir_cron_product_rest_api_auto_pull_ir_actions_server
+msgid "Product REST API: Auto-Pull Updates from External API (GET)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.actions.server,name:product_rest_api_crud.ir_cron_product_rest_api_retry_queue_ir_actions_server
+msgid "Product REST API: Process Failed Retry Queue"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.actions.server,name:product_rest_api_crud.action_product_rest_api_bulk_pull
+msgid "Pull Latest Data from REST API (Inbound GET)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "Pull Updates from External API (GET)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Pull from API (GET)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Push the latest local data to the external REST API."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_res_config_settings__product_rest_api_url
+msgid "REST API Base URL"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "REST API Bulk Sync"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_graph
+msgid "REST API Calls"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_search_view_inherit_rest_api_crud
+msgid "REST API ID"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_form
+msgid "REST API Log"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_product__rest_log_ids
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_template__rest_log_ids
+#: model:ir.ui.menu,name:product_rest_api_crud.menu_product_rest_api_logs
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_list
+msgid "REST API Logs"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_product__rest_sync_status
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_template__rest_sync_status
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_search_view_inherit_rest_api_crud
+msgid "REST API Status"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "REST API Sync"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "REST API Sync Disabled"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "REST API Sync Paused"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "REST API Sync Resumed"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid ""
+"REST API sync is paused for %s product(s): changes were saved in Odoo only."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_search_view_inherit_rest_api_crud
+msgid "REST: Not Synced"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_search_view_inherit_rest_api_crud
+msgid "REST: Paused"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_search_view_inherit_rest_api_crud
+msgid "REST: Sync Failed"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_search_view_inherit_rest_api_crud
+msgid "REST: Synced"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Read the remote record and update this product in Odoo."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Recent API Calls"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid ""
+"Register every new product on the external API (POST) when it is created in "
+"Odoo. The manual 'Create on API (POST)' button is then hidden."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Register this product on the external REST API."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid ""
+"Remote record not found on the API (it may have been deleted or expired)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid ""
+"Remove the Inbound API Token? External systems will no longer be able to "
+"create, update or delete products."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Remove the remote record (the Odoo product is kept)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_form
+msgid "Request"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_form
+msgid "Request JSON"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__request_payload
+msgid "Request JSON Payload"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_res_config_settings__product_rest_timeout
+msgid "Request Timeout (seconds)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_form
+msgid "Response JSON"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__response_body
+msgid "Response JSON Body"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_product__rest_auto_create
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_template__rest_auto_create
+msgid "Rest Auto Create"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_product__rest_auto_unlink
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_template__rest_auto_unlink
+msgid "Rest Auto Unlink"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_product__rest_auto_write
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_template__rest_auto_write
+msgid "Rest Auto Write"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_form
+msgid "Result"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+msgid "Retention is 0: logs are kept forever."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_rest_api_log__state__retried
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Retried"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,help:product_rest_api_crud.field_product_rest_api_log__state
+msgid ""
+"Retried: this failed call was superseded by a newer attempt (manual retry, "
+"retry queue or self-healing)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_list
+msgid "Retry"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Retry (POST)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Retry (PUT)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__retry_count
+msgid "Retry Attempts"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_rest_api_log.py:0
+msgid "Retry Finished"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_form
+msgid "Retry This Call"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Saved Locally Only"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Search REST API Logs"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,help:product_rest_api_crud.field_res_config_settings__product_rest_inbound_token_set
+msgid ""
+"Secret that callers must send as 'Authorization: Bearer <token>' to Odoo's "
+"own endpoints /api/v1/products. It is never sent to the external API and "
+"never shown in this form: use Generate / Show Token. While none is "
+"configured, inbound write requests are refused."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid ""
+"Send changes (PUT) when a synchronized business field is edited; an unsynced"
+" product is registered (POST) on its next edit. The manual 'Update on API "
+"(PUT)' button is then hidden."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid ""
+"Send every enabled product that is not registered yet (100 per click) to the"
+" external API? Review the data list above first."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "Show / Copy Token"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__state
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Status"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_rest_api_log__state__success
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Success"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "Sync All Unsynced Products (POST)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_template__rest_sync_status__failed
+msgid "Sync Failed"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid ""
+"Sync is enabled again for %s product(s). Nothing was sent automatically: use"
+" \"Update on API (PUT)\" or \"Create on API (POST)\" to send the changes "
+"made while it was paused."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Sync is now disabled for %s product(s). Changes stay in Odoo only."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Sync is paused for \"%s\". Tick \"Enable REST API Sync\" to use the API."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.actions.server,name:product_rest_api_crud.action_product_rest_api_bulk_sync
+msgid "Sync with REST API (Outbound POST / PUT)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields.selection,name:product_rest_api_crud.selection__product_template__rest_sync_status__success
+msgid "Synced"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Synced: %(done)s | Failed: %(failed)s | Skipped (paused): %(skipped)s"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Synchronization"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "Test API Connection"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "The API Odoo calls with POST / GET / PUT / DELETE for your products."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid ""
+"The API answered HTTP %s but its response contains no 'id', so the record "
+"cannot be tracked."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "The External API ID \"%s\" is already linked to another product."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "The JSON document must be an object."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/res_config_settings.py:0
+msgid ""
+"The REST API Base URL must start with http:// or https:// and contain a host"
+" name."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "The remote record was already deleted (HTTP 404)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid ""
+"These buttons run immediately with the values shown on this screen (no need "
+"to Save first)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_form
+msgid ""
+"This failed call was superseded by a newer attempt (see the product's API "
+"logs)."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_token_dialog
+msgid ""
+"This is the active Inbound API Token. Send it as <code>Authorization: Bearer &lt;token&gt;</code>\n"
+"                    with every inbound request and treat it like a password. Generating a new token replaces this one."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "This product is not registered on the API."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,field_description:product_rest_api_crud.field_product_rest_api_log__create_date
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_form
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_list
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Timestamp"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_search
+msgid "Today"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_token_dialog
+msgid "Token"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_rest_api_log_view_list
+msgid "Total"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model:ir.model.fields,help:product_rest_api_crud.field_product_product__rest_sync_enabled
+#: model:ir.model.fields,help:product_rest_api_crud.field_product_template__rest_sync_enabled
+msgid ""
+"Uncheck to pause the synchronization of this product: no outbound call is "
+"made, it is hidden from /api/v1/products and every manual API action is "
+"blocked."
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "Unexpected API response: a JSON object was expected."
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "Update on API (PUT)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid ""
+"Updated: %(updated)s | Already up to date: %(unchanged)s | Failed: "
+"%(failed)s"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "View All Synced Products (Numeric IDs)"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "View All on External API"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "already up to date"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.res_config_settings_view_form_product_rest_api_crud
+msgid "https://api.restful-api.dev/objects"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "ms"
+msgstr ""
+
+#. module: product_rest_api_crud
+#. odoo-python
+#: code:addons/product_rest_api_crud/models/product_template.py:0
+msgid "updated"
+msgstr ""
+
+#. module: product_rest_api_crud
+#: model_terms:ir.ui.view,arch_db:product_rest_api_crud.product_template_form_view_inherit_rest_api_crud
+msgid "· last"
+msgstr ""

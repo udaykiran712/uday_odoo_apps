@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- Product form                                                  -->
+    <!-- ============================================================ -->
+    <record id="product_template_form_view_inherit_rest_api_crud" model="ir.ui.view">
+        <field name="name">product.template.form.inherit.rest.api.crud</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+
+            <!-- 1) Manual CRUD buttons. Each one disappears when its automatic counterpart is enabled in
+                    Settings, when the product is paused, or when the record is not saved yet. -->
+            <xpath expr="//header/button[@name='action_open_label_layout']" position="after">
+                <field name="rest_auto_create" invisible="1"/>
+                <field name="rest_auto_write" invisible="1"/>
+                <field name="rest_auto_unlink" invisible="1"/>
+                <button name="action_rest_create_product" type="object" string="Create on API (POST)"
+                        class="btn-secondary" icon="fa-cloud-upload"
+                        help="Register this product on the external REST API."
+                        invisible="not id or not rest_sync_enabled or rest_external_id or rest_auto_create"/>
+                <button name="action_rest_fetch_product" type="object" string="Pull from API (GET)"
+                        class="btn-secondary" icon="fa-cloud-download"
+                        help="Read the remote record and update this product in Odoo."
+                        invisible="not id or not rest_sync_enabled or not rest_external_id or (rest_auto_create and rest_auto_write and rest_auto_unlink)"/>
+                <button name="action_rest_update_product" type="object" string="Update on API (PUT)"
+                        class="btn-secondary" icon="fa-refresh"
+                        help="Push the latest local data to the external REST API."
+                        invisible="not id or not rest_sync_enabled or not rest_external_id or rest_auto_write"/>
+                <button name="action_rest_delete_product" type="object" string="Delete from API (DELETE)"
+                        class="btn-secondary text-danger" icon="fa-trash-o"
+                        help="Remove the remote record (the Odoo product is kept)."
+                        confirm="Delete the remote record on the external API? The Odoo product is NOT deleted."
+                        invisible="not id or not rest_sync_enabled or not rest_external_id or rest_auto_unlink"/>
+            </xpath>
+
+            <!-- 2) "API Logs" smart button -->
+            <xpath expr="//div[@name='button_box']/button[@name='action_open_documents']" position="after">
+                <button class="oe_stat_button" type="action" icon="fa-exchange"
+                        name="%(product_rest_api_log_action)d"
+                        context="{'search_default_product_tmpl_id': id}"
+                        invisible="not id">
+                    <field name="rest_api_log_count" widget="statinfo" string="API Logs"/>
+                </button>
+            </xpath>
+
+            <!-- 3) Status banner: exactly one of four states is visible -->
+            <xpath expr="//notebook" position="before">
+                <!-- Paused -->
+                <div class="alert alert-warning d-flex flex-wrap align-items-center gap-2 py-2 px-3 mb-3"
+                     role="status" invisible="not id or rest_sync_enabled">
+                    <i class="fa fa-pause-circle fa-lg" role="img" title="Paused" aria-label="Paused"/>
+                    <strong>REST API</strong>
+                    <span class="badge text-bg-warning">Sync Disabled (Paused)</span>
+                    <span>Changes are saved in Odoo only. No API call is made and the product is hidden from
+                        <code>/api/v1/products</code>.</span>
+                </div>
+                <!-- Synced -->
+                <div class="alert alert-success d-flex flex-wrap align-items-center gap-2 py-2 px-3 mb-3"
+                     role="status" invisible="not id or not rest_sync_enabled or rest_sync_status != 'success'">
+                    <i class="fa fa-check-circle fa-lg" role="img" title="Synced" aria-label="Synced"/>
+                    <strong>REST API</strong>
+                    <span class="badge text-bg-success">Synced</span>
+                    <span class="flex-shrink-0 d-inline-flex align-items-center gap-1" invisible="not rest_external_id">ID
+                        <field name="rest_external_id" readonly="1" widget="CopyClipboardChar" class="fw-bold font-monospace"/></span>
+                    <span invisible="not rest_last_method">· last <field name="rest_last_method" widget="badge"/></span>
+                    <span invisible="not rest_last_sync_date">· <field name="rest_last_sync_date"/></span>
+                    <span class="ms-auto d-flex gap-2">
+                        <button name="action_rest_fetch_product" type="object" string="Pull from API (GET)"
+                                class="btn btn-sm btn-success" icon="fa-cloud-download"/>
+                        <button name="action_rest_update_product" type="object" string="Update on API (PUT)"
+                                class="btn btn-sm btn-outline-success" icon="fa-refresh"
+                                invisible="rest_auto_write"/>
+                    </span>
+                </div>
+                <!-- Failed -->
+                <div class="alert alert-danger d-flex flex-wrap align-items-center gap-2 py-2 px-3 mb-3"
+                     role="alert" invisible="not id or not rest_sync_enabled or rest_sync_status != 'failed'">
+                    <i class="fa fa-exclamation-triangle fa-lg" role="img" title="Failed" aria-label="Failed"/>
+                    <strong>REST API</strong>
+                    <span class="badge text-bg-danger">Sync Failed</span>
+                    <span class="text-break flex-grow-1"><field name="rest_error_message"/></span>
+                    <span class="d-flex gap-2">
+                        <button name="action_rest_create_product" type="object" string="Retry (POST)"
+                                class="btn btn-sm btn-danger" icon="fa-repeat"
+                                invisible="rest_external_id"/>
+                        <button name="action_rest_update_product" type="object" string="Retry (PUT)"
+                                class="btn btn-sm btn-danger" icon="fa-repeat"
+                                invisible="not rest_external_id"/>
+                    </span>
+                </div>
+                <!-- Not synced / deleted on API -->
+                <div class="alert alert-info d-flex flex-wrap align-items-center gap-2 py-2 px-3 mb-3"
+                     role="status"
+                     invisible="not id or not rest_sync_enabled or rest_sync_status not in ('not_synced', 'deleted')">
+                    <i class="fa fa-cloud fa-lg" role="img" title="Not synced" aria-label="Not synced"/>
+                    <strong>REST API</strong>
+                    <span class="badge text-bg-info" invisible="rest_sync_status != 'not_synced'">Not Synced</span>
+                    <span class="badge text-bg-secondary" invisible="rest_sync_status != 'deleted'">Deleted on API</span>
+                    <span>This product is not registered on the external REST API yet.</span>
+                    <span class="ms-auto d-flex gap-2">
+                        <button name="action_rest_create_product" type="object" string="Create on API (POST)"
+                                class="btn btn-sm btn-info" icon="fa-cloud-upload"
+                                invisible="rest_external_id"/>
+                    </span>
+                </div>
+            </xpath>
+
+            <!-- 4) REST API Sync tab -->
+            <xpath expr="//notebook/page[@name='general_information']" position="after">
+                <page string="REST API Sync" name="rest_api_sync" invisible="not id">
+                    <group>
+                        <group string="Synchronization">
+                            <field name="rest_sync_enabled"/>
+                            <field name="rest_external_id" placeholder="Filled automatically after POST"/>
+                            <field name="rest_sync_status" widget="badge"
+                                   decoration-success="rest_sync_status == 'success'"
+                                   decoration-danger="rest_sync_status == 'failed'"
+                                   decoration-warning="rest_sync_status == 'deleted'"
+                                   decoration-info="rest_sync_status == 'not_synced'"/>
+                        </group>
+                        <group string="Last Operation">
+                            <field name="rest_last_method" widget="badge"
+                                   decoration-success="rest_last_method == 'POST'"
+                                   decoration-info="rest_last_method == 'GET'"
+                                   decoration-warning="rest_last_method == 'PUT'"
+                                   decoration-danger="rest_last_method == 'DELETE'"/>
+                            <field name="rest_last_sync_date"/>
+                        </group>
+                    </group>
+
+                    <div class="d-flex flex-wrap gap-2 mb-3" invisible="not rest_sync_enabled">
+                        <button name="action_rest_create_product" type="object" string="Create on API (POST)"
+                                class="btn btn-primary" icon="fa-cloud-upload"
+                                invisible="rest_external_id or rest_auto_create"/>
+                        <button name="action_rest_fetch_product" type="object" string="Pull from API (GET)"
+                                class="btn btn-secondary" icon="fa-cloud-download"
+                                invisible="not rest_external_id"/>
+                        <button name="action_rest_update_product" type="object" string="Update on API (PUT)"
+                                class="btn btn-secondary" icon="fa-refresh"
+                                invisible="not rest_external_id or rest_auto_write"/>
+                        <button name="action_rest_delete_product" type="object" string="Delete from API (DELETE)"
+                                class="btn btn-outline-danger" icon="fa-trash-o"
+                                confirm="Delete the remote record on the external API? The Odoo product is NOT deleted."
+                                invisible="not rest_external_id or rest_auto_unlink"/>
+                    </div>
+
+                    <div class="alert alert-danger" role="alert" invisible="not rest_error_message">
+                        <strong><i class="fa fa-exclamation-triangle" role="img" aria-label="Error"/> Last error</strong>
+                        <div class="font-monospace small text-break mt-1" style="white-space: pre-wrap;">
+                            <field name="rest_error_message" nolabel="1"/>
+                        </div>
+                    </div>
+
+                    <separator string="Last External API JSON Response"/>
+                    <div class="font-monospace small border rounded bg-light p-2 mb-3"
+                         style="white-space: pre-wrap; max-height: 420px; overflow: auto;">
+                        <field name="rest_last_response" nolabel="1"
+                               placeholder="No response yet. Use one of the API buttons above."/>
+                    </div>
+
+                    <separator string="Recent API Calls"/>
+                    <field name="rest_log_ids" nolabel="1" readonly="1">
+                        <list string="Recent API Calls" create="0" edit="0" delete="0" limit="10"
+                              decoration-danger="state == 'failed'" decoration-muted="state == 'retried'">
+                            <field name="create_date" string="Timestamp"/>
+                            <field name="direction" widget="badge"
+                                   decoration-primary="direction == 'outbound'"
+                                   decoration-info="direction == 'inbound'" optional="hide"/>
+                            <field name="method" widget="badge"
+                                   decoration-success="method == 'POST'"
+                                   decoration-info="method == 'GET'"
+                                   decoration-warning="method == 'PUT'"
+                                   decoration-danger="method == 'DELETE'"/>
+                            <field name="response_status"/>
+                            <field name="duration_ms" string="ms"/>
+                            <field name="state" widget="badge"
+                                   decoration-success="state == 'success'"
+                                   decoration-danger="state == 'failed'"
+                                   decoration-info="state == 'pending'"
+                                   decoration-muted="state == 'retried'"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Product list                                                  -->
+    <!-- ============================================================ -->
+    <record id="product_template_tree_view_inherit_rest_api_crud" model="ir.ui.view">
+        <field name="name">product.template.tree.inherit.rest.api.crud</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='product_tag_ids']" position="after">
+                <field name="rest_sync_enabled" string="API Sync" widget="boolean_toggle" optional="hide"/>
+                <field name="rest_external_id" string="API ID" optional="hide"/>
+                <field name="rest_sync_status" string="API Status" widget="badge" optional="show"
+                       decoration-success="rest_sync_status == 'success'"
+                       decoration-danger="rest_sync_status == 'failed'"
+                       decoration-warning="rest_sync_status == 'deleted'"
+                       decoration-info="rest_sync_status == 'not_synced'"/>
+                <field name="rest_last_method" string="Last API Call" widget="badge" optional="hide"/>
+                <field name="rest_last_sync_date" string="Last API Sync" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Product search                                                -->
+    <!-- ============================================================ -->
+    <record id="product_template_search_view_inherit_rest_api_crud" model="ir.ui.view">
+        <field name="name">product.template.search.inherit.rest.api.crud</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='categ_id']" position="after">
+                <field name="rest_external_id" string="REST API ID"/>
+            </xpath>
+            <xpath expr="//filter[@name='inactive']" position="after">
+                <separator/>
+                <filter string="REST: Synced" name="rest_synced" domain="[('rest_sync_status', '=', 'success')]"/>
+                <filter string="REST: Not Synced" name="rest_not_synced"
+                        domain="[('rest_sync_enabled', '=', True), ('rest_external_id', '=', False)]"/>
+                <filter string="REST: Sync Failed" name="rest_failed" domain="[('rest_sync_status', '=', 'failed')]"/>
+                <filter string="REST: Paused" name="rest_paused" domain="[('rest_sync_enabled', '=', False)]"/>
+            </xpath>
+            <xpath expr="//filter[@name='categ_id']" position="after">
+                <filter string="REST API Status" name="group_rest_status" context="{'group_by': 'rest_sync_status'}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

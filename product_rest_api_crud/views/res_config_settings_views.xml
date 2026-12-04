@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_product_rest_api_crud" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.product.rest.api.crud</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="product.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='product_general_settings']" position="after">
+                <block title="Product REST API CRUD Integration" name="product_rest_api_crud_block">
+
+                    <!-- ============ Outbound: Odoo -> external API ============ -->
+                    <setting id="product_rest_api_connection" string="External REST API (Outbound)"
+                             help="The API Odoo calls with POST / GET / PUT / DELETE for your products.">
+                        <div class="content-group">
+                            <div class="alert alert-warning mt8" role="alert">
+                                <i class="fa fa-shield" role="img" aria-label="Privacy"/>
+                                <strong> Data sent to this URL:</strong> product name, internal reference (SKU), sales price,
+                                <b>cost price</b>, type, category, barcode, active flag, Odoo ID and company name.
+                                The default URL is a <b>public demo service</b>: never use real company data with it.
+                            </div>
+                            <div class="row mt8">
+                                <label for="product_rest_api_url" class="col-lg-4 o_light_label"/>
+                                <field name="product_rest_api_url" placeholder="https://api.restful-api.dev/objects"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="product_rest_api_key" class="col-lg-4 o_light_label"/>
+                                <field name="product_rest_api_key" password="True" placeholder="Optional"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="product_rest_timeout" class="col-lg-4 o_light_label"/>
+                                <field name="product_rest_timeout"/>
+                            </div>
+                            <div class="mt8 d-flex flex-wrap gap-2">
+                                <button name="action_test_rest_connection" type="object"
+                                        string="Test API Connection" icon="fa-plug" class="btn-primary"/>
+                            </div>
+                        </div>
+                    </setting>
+
+                    <!-- ============ Inbound: external system -> Odoo ============ -->
+                    <setting id="product_rest_api_inbound" string="Odoo REST API (Inbound)"
+                             help="Endpoints exposed by Odoo itself: /api/v1/products and /api/v1/products/&lt;id&gt; (GET, POST, PUT, DELETE).">
+                        <div class="content-group">
+                            <field name="product_rest_inbound_token_set" invisible="1"/>
+                            <div class="mt8">
+                                <span class="badge text-bg-success" invisible="not product_rest_inbound_token_set">
+                                    <i class="fa fa-lock" role="img" aria-label="Configured"/> Inbound token configured
+                                </span>
+                                <span class="badge text-bg-warning" invisible="product_rest_inbound_token_set">
+                                    <i class="fa fa-unlock" role="img" aria-label="Not configured"/> No token: inbound write requests are refused
+                                </span>
+                            </div>
+                            <div class="mt8 d-flex flex-wrap gap-2">
+                                <button name="action_generate_inbound_token" type="object"
+                                        string="Generate Token" icon="fa-key" class="btn-secondary"
+                                        confirm="Generate a new Inbound API Token? The current token (if any) stops working immediately."/>
+                                <button name="action_show_inbound_token" type="object"
+                                        string="Show / Copy Token" icon="fa-eye" class="btn-secondary"
+                                        invisible="not product_rest_inbound_token_set"/>
+                                <button name="action_clear_inbound_token" type="object"
+                                        string="Disable Inbound Writes" icon="fa-ban" class="btn-link text-danger"
+                                        invisible="not product_rest_inbound_token_set"
+                                        confirm="Remove the Inbound API Token? External systems will no longer be able to create, update or delete products."/>
+                            </div>
+                            <div class="text-muted mt8">
+                                Callers send <code>Authorization: Bearer &lt;token&gt;</code>. This token is independent of the
+                                outbound key and is never sent to the external API. It is not displayed in this form: use
+                                <i>Show / Copy Token</i>. Reading <code>/api/v1/products</code> also works for users logged in to Odoo.
+                            </div>
+                        </div>
+                    </setting>
+
+                    <!-- ============ Automatic synchronization (one labelled switch each) ============ -->
+                    <setting id="product_rest_api_auto_create_setting"
+                             help="Register every new product on the external API (POST) when it is created in Odoo. The manual 'Create on API (POST)' button is then hidden.">
+                        <field name="product_rest_auto_create"/>
+                    </setting>
+                    <setting id="product_rest_api_auto_write_setting"
+                             help="Send changes (PUT) when a synchronized business field is edited; an unsynced product is registered (POST) on its next edit. The manual 'Update on API (PUT)' button is then hidden.">
+                        <field name="product_rest_auto_write"/>
+                    </setting>
+                    <setting id="product_rest_api_auto_unlink_setting"
+                             help="Delete the remote record (DELETE) after a product is deleted in Odoo. The manual 'Delete from API (DELETE)' button is then hidden.">
+                        <field name="product_rest_auto_unlink"/>
+                    </setting>
+                    <setting id="product_rest_api_auto_pull_setting"
+                             help="A scheduled job (every 15 minutes) reads the external API and updates changed products in Odoo.">
+                        <field name="product_rest_auto_pull"/>
+                    </setting>
+
+                    <!-- ============ Bulk tools & logs ============ -->
+                    <setting id="product_rest_api_bulk_tools" string="Bulk Tools &amp; Logs"
+                             help="These buttons run immediately with the values shown on this screen (no need to Save first).">
+                        <div class="content-group">
+                            <div class="row mt8">
+                                <label for="product_rest_log_retention_days" class="col-lg-4 o_light_label"/>
+                                <field name="product_rest_log_retention_days"/>
+                            </div>
+                            <div class="mt8 d-flex flex-wrap gap-2">
+                                <button name="action_sync_all_unsynced_products" type="object"
+                                        string="Sync All Unsynced Products (POST)" icon="fa-cloud-upload" class="btn-secondary"
+                                        confirm="Send every enabled product that is not registered yet (100 per click) to the external API? Review the data list above first."/>
+                                <button name="action_pull_all_synced_products" type="object"
+                                        string="Pull Updates from External API (GET)" icon="fa-cloud-download" class="btn-secondary"/>
+                            </div>
+                            <div class="mt8 d-flex flex-wrap gap-2">
+                                <button name="action_open_local_rest_api_products" type="object"
+                                        string="View All Synced Products (Numeric IDs)" icon="fa-external-link" class="btn-link"/>
+                                <button name="action_open_external_rest_api_products" type="object"
+                                        string="View All on External API" icon="fa-external-link" class="btn-link"/>
+                                <button name="action_clear_old_rest_logs" type="object"
+                                        string="Clear Old API Logs Now" icon="fa-eraser" class="btn-link text-danger"
+                                        confirm="Delete all API log rows older than the retention period?"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Token dialog: a plain form on the settings record (priority 99, no js_class: never the Settings screen) -->
+    <record id="res_config_settings_view_form_product_rest_token_dialog" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.product.rest.token.dialog</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="Inbound API Token" create="0" edit="0" delete="0">
+                <p>This is the active Inbound API Token. Send it as <code>Authorization: Bearer &lt;token&gt;</code>
+                    with every inbound request and treat it like a password. Generating a new token replaces this one.</p>
+                <group>
+                    <field name="product_rest_inbound_token_display" string="Token" widget="CopyClipboardChar"/>
+                </group>
+                <footer>
+                    <button string="Done" type="object" name="action_token_dialog_done" class="btn-primary" data-hotkey="q"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

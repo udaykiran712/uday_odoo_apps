@@ -1,0 +1,441 @@
+<section class="oe_container" style="font-family: -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; color: #32383e; max-width: 1100px; margin: 0 auto;">
+
+  <!-- ============================================================ HERO ============================================================ -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-12 text-center">
+      <img src="banner.gif" class="img-fluid rounded shadow-sm" alt="Product REST API CRUD — two-way sync for Odoo 18" style="max-width: 100%;"/>
+    </div>
+  </div>
+
+  <div class="row justify-content-center mb-3">
+    <div class="col-lg-9 text-center">
+      <h1 style="font-weight: 700; color: #714B67; margin-bottom: 6px;">Product Catalog REST API Full CRUD Synchronizer</h1>
+      <p style="font-size: 1.18rem; color: #5b5b5b; margin-bottom: 16px;">
+        Two-way REST API sync for your products — <strong>POST, GET, PUT, DELETE</strong> — with real-time toasts,
+        a self-healing retry queue, a full audit trail, and a secured inbound API of its own.
+      </p>
+      <div class="d-flex flex-wrap justify-content-center gap-2">
+        <span class="badge rounded-pill" style="background:#714B67; color:#fff; padding:7px 14px; font-size:0.9rem;">Odoo 18.0</span>
+        <span class="badge rounded-pill" style="background:#54b16e; color:#fff; padding:7px 14px; font-size:0.9rem;">LGPL-3 · 100% Free</span>
+        <span class="badge rounded-pill" style="background:#4c96d6; color:#fff; padding:7px 14px; font-size:0.9rem;"><i class="fa fa-flask"></i>&nbsp; 79 Automated Tests</span>
+        <span class="badge rounded-pill" style="background:#e6a822; color:#fff; padding:7px 14px; font-size:0.9rem;"><i class="fa fa-lock"></i>&nbsp; Token-Secured</span>
+        <span class="badge rounded-pill" style="background:#9b6b8e; color:#fff; padding:7px 14px; font-size:0.9rem;"><i class="fa fa-sitemap"></i>&nbsp; Multi-Company</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ BYLINE ============================================================ -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-12 text-center" style="font-size: 0.98rem; color: #6b6b6b;">
+      by <strong style="color:#32383e;">Gardas Udaykiran</strong>
+      &nbsp;·&nbsp; <a href="https://apps.odoo.com/apps/browse?repo_maintainer_id=1184648" style="color:#714B67;">More apps by this author</a>
+      &nbsp;·&nbsp; <a href="mailto:gardasudaykiran2001@gmail.com?subject=Product%20Catalog%20REST%20API%20CRUD%20-%20customization%20request" style="color:#714B67;"><i class="fa fa-envelope-o"></i>&nbsp; gardasudaykiran2001@gmail.com</a>
+      &nbsp;·&nbsp; <a href="https://github.com/udaykiran712/uday_odoo_apps" style="color:#714B67;"><i class="fa fa-github"></i>&nbsp; github.com/udaykiran712/uday_odoo_apps</a>
+    </div>
+  </div>
+
+  <hr style="border-top: 2px solid #f0eef0; margin: 0 0 40px 0;"/>
+
+  <!-- ============================================================ FEATURES ============================================================ -->
+  <div class="row justify-content-center mb-2">
+    <div class="col-lg-9 text-center">
+      <p class="mb-1" style="letter-spacing: 1.5px; font-size: 0.85rem; color: #e6a822; font-weight: 700;">FEATURES</p>
+      <h2 style="color:#32383e; font-weight:700;">Why this module</h2>
+      <p style="color:#6b6b6b;">Everything a real integration needs — not just a POST button.</p>
+    </div>
+  </div>
+  <div class="row mb-5">
+    <div class="col-md-6 mb-4 d-flex">
+      <div class="me-3"><i class="fa fa-exchange fa-2x" style="color:#714B67; width:40px;"></i></div>
+      <div><strong>True two-way sync</strong><p class="mb-0" style="color:#6b6b6b;">Outbound POST / PUT / DELETE and inbound GET, each independently switchable, so Odoo and your external system stay in step either direction.</p></div>
+    </div>
+    <div class="col-md-6 mb-4 d-flex">
+      <div class="me-3"><i class="fa fa-bolt fa-2x" style="color:#714B67; width:40px;"></i></div>
+      <div><strong>Real-time toasts</strong><p class="mb-0" style="color:#6b6b6b;">Every automatic sync pushes a live browser notification the instant it completes, success or failure — no refresh needed.</p></div>
+    </div>
+    <div class="col-md-6 mb-4 d-flex">
+      <div class="me-3"><i class="fa fa-pause-circle fa-2x" style="color:#714B67; width:40px;"></i></div>
+      <div><strong>Pause any product, anytime</strong><p class="mb-0" style="color:#6b6b6b;">One checkbox stops all outbound calls and hides the product from the inbound API — edit freely, sync nothing.</p></div>
+    </div>
+    <div class="col-md-6 mb-4 d-flex">
+      <div class="me-3"><i class="fa fa-heartbeat fa-2x" style="color:#714B67; width:40px;"></i></div>
+      <div><strong>Self-healing 404s</strong><p class="mb-0" style="color:#6b6b6b;">If the remote record was deleted or expired, the next update re-registers it with a fresh POST automatically — no orphaned products.</p></div>
+    </div>
+    <div class="col-md-6 mb-4 d-flex">
+      <div class="me-3"><i class="fa fa-key fa-2x" style="color:#714B67; width:40px;"></i></div>
+      <div><strong>A secured API of its own</strong><p class="mb-0" style="color:#6b6b6b;"><code>/api/v1/products</code> is protected by its own Inbound API Token — generated in one click, shown once, never confused with your outbound key.</p></div>
+    </div>
+    <div class="col-md-6 mb-4 d-flex">
+      <div class="me-3"><i class="fa fa-history fa-2x" style="color:#714B67; width:40px;"></i></div>
+      <div><strong>A full audit trail</strong><p class="mb-0" style="color:#6b6b6b;">Every call, inbound or outbound, is logged: method, URL, JSON payload, HTTP status and latency — list, form and graph views included.</p></div>
+    </div>
+    <div class="col-md-6 mb-4 d-flex">
+      <div class="me-3"><i class="fa fa-refresh fa-2x" style="color:#714B67; width:40px;"></i></div>
+      <div><strong>A retry queue that gives up gracefully</strong><p class="mb-0" style="color:#6b6b6b;">Failed calls retry automatically up to 3 times on a schedule, or on demand with one click — then stop, instead of hammering a dead endpoint forever.</p></div>
+    </div>
+    <div class="col-md-6 mb-4 d-flex">
+      <div class="me-3"><i class="fa fa-sitemap fa-2x" style="color:#714B67; width:40px;"></i></div>
+      <div><strong>Multi-company from day one</strong><p class="mb-0" style="color:#6b6b6b;">The audit log carries a company-scoped record rule and a read-only access right for ordinary users, out of the box.</p></div>
+    </div>
+  </div>
+
+  <hr style="border-top: 2px solid #f0eef0; margin: 0 0 40px 0;"/>
+
+  <!-- ============================================================ WALKTHROUGH ============================================================ -->
+  <div class="row justify-content-center mb-2">
+    <div class="col-lg-9 text-center">
+      <p class="mb-1" style="letter-spacing: 1.5px; font-size: 0.85rem; color: #e6a822; font-weight: 700;">WALKTHROUGH</p>
+      <h2 style="color:#32383e; font-weight:700;">A closer look</h2>
+      <p style="color:#6b6b6b;">Five short captures, taken live against a real Odoo 18 and a real REST API — nothing staged.</p>
+    </div>
+  </div>
+
+  <div class="row align-items-center mb-5">
+    <div class="col-lg-7 mb-3 mb-lg-0"><img src="demo_1_outbound_autosync.gif" class="img-fluid rounded shadow-sm" alt="Outbound auto-sync with real-time toast"/></div>
+    <div class="col-lg-5">
+      <h5 style="color:#714B67;">1. Edit, save, done</h5>
+      <p style="color:#6b6b6b;">Change the sales price and click Save — Odoo registers the product on your REST API, pops a live toast the instant it completes, and the status banner shows the method, external ID and timestamp.</p>
+    </div>
+  </div>
+  <div class="row align-items-center mb-5">
+    <div class="col-lg-5 order-lg-1 mb-3 mb-lg-0">
+      <h5 style="color:#714B67;">2. Pause, edit, resume, heal</h5>
+      <p style="color:#6b6b6b;">Pause a product and its edits stay local. Re-enable it and the latest data is pushed. If the remote record had meanwhile vanished (HTTP 404), the module heals itself with a fresh POST — all in one capture.</p>
+    </div>
+    <div class="col-lg-7 order-lg-0"><img src="demo_2_pause_reenable_404_heal.gif" class="img-fluid rounded shadow-sm" alt="Pause, re-enable and 404 self-heal"/></div>
+  </div>
+  <div class="row align-items-center mb-5">
+    <div class="col-lg-7 mb-3 mb-lg-0"><img src="demo_3_inbound_pull_and_bulk.gif" class="img-fluid rounded shadow-sm" alt="Inbound GET pull and bulk list actions"/></div>
+    <div class="col-lg-5">
+      <h5 style="color:#714B67;">3. Pull it back in, one or many at a time</h5>
+      <p style="color:#6b6b6b;">"Pull from API (GET)" reads a single product back from the remote side with no outbound loop. Select a batch in the list view and the same bulk Sync / Pull actions run across all of them at once.</p>
+    </div>
+  </div>
+  <div class="row align-items-center mb-5">
+    <div class="col-lg-5 order-lg-1 mb-3 mb-lg-0">
+      <h5 style="color:#714B67;">4. Your own token, your own API</h5>
+      <p style="color:#6b6b6b;">Generate an Inbound API Token with one click, copy it from the dialog, then watch real <code>curl</code> calls — GET, POST, PUT, DELETE — hit <code>/api/v1/products</code> and get refused without it.</p>
+    </div>
+    <div class="col-lg-7 order-lg-0"><img src="demo_4_inbound_api_and_token.gif" class="img-fluid rounded shadow-sm" alt="Inbound REST API and Bearer token security"/></div>
+  </div>
+  <div class="row align-items-center mb-5">
+    <div class="col-lg-7 mb-3 mb-lg-0"><img src="demo_5_logs_retry_and_settings.gif" class="img-fluid rounded shadow-sm" alt="Settings, audit logs, retry queue and graph view"/></div>
+    <div class="col-lg-5">
+      <h5 style="color:#714B67;">5. A control center, not a black box</h5>
+      <p style="color:#6b6b6b;">Test the connection, sync everything unsynced, retry a failed call with one click, and browse the audit log as a list, a form, or a graph.</p>
+    </div>
+  </div>
+
+  <hr style="border-top: 2px solid #f0eef0; margin: 0 0 40px 0;"/>
+
+  <!-- ============================================================ HOW IT WORKS ============================================================ -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-9 text-center">
+      <p class="mb-1" style="letter-spacing: 1.5px; font-size: 0.85rem; color: #e6a822; font-weight: 700;">HOW IT WORKS</p>
+      <h2 style="color:#32383e; font-weight:700;">One edit, four steps, zero manual work</h2>
+    </div>
+  </div>
+  <div class="row text-center mb-5">
+    <div class="col-6 col-md-3 mb-3">
+      <div class="p-3 h-100 rounded shadow-sm" style="background:#f8f7fa;">
+        <i class="fa fa-pencil fa-2x" style="color:#714B67;"></i>
+        <p class="mt-2 mb-0"><strong>1. Create or edit</strong><br/><span style="color:#6b6b6b; font-size:0.92rem;">in the product form, as usual</span></p>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+      <div class="p-3 h-100 rounded shadow-sm" style="background:#f8f7fa;">
+        <i class="fa fa-paper-plane fa-2x" style="color:#714B67;"></i>
+        <p class="mt-2 mb-0"><strong>2. Odoo calls out</strong><br/><span style="color:#6b6b6b; font-size:0.92rem;">POST or PUT, if enabled</span></p>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+      <div class="p-3 h-100 rounded shadow-sm" style="background:#f8f7fa;">
+        <i class="fa fa-cloud fa-2x" style="color:#714B67;"></i>
+        <p class="mt-2 mb-0"><strong>3. Your REST API</strong><br/><span style="color:#6b6b6b; font-size:0.92rem;">receives real JSON</span></p>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 mb-3">
+      <div class="p-3 h-100 rounded shadow-sm" style="background:#f8f7fa;">
+        <i class="fa fa-check-square-o fa-2x" style="color:#714B67;"></i>
+        <p class="mt-2 mb-0"><strong>4. Logged &amp; confirmed</strong><br/><span style="color:#6b6b6b; font-size:0.92rem;">toast, banner, audit row</span></p>
+      </div>
+    </div>
+  </div>
+
+  <hr style="border-top: 2px solid #f0eef0; margin: 0 0 40px 0;"/>
+
+  <!-- ============================================================ RELIABILITY / SECURITY ============================================================ -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-9 text-center">
+      <p class="mb-1" style="letter-spacing: 1.5px; font-size: 0.85rem; color: #e6a822; font-weight: 700;">RELIABILITY</p>
+      <h2 style="color:#32383e; font-weight:700;">Built to survive the real internet</h2>
+      <p style="color:#6b6b6b;">APIs time out, tokens get typed wrong, and two people click the same button at once. This module is tested against all of it.</p>
+    </div>
+  </div>
+  <div class="row mb-5">
+    <div class="col-md-6 mb-3"><i class="fa fa-check-circle" style="color:#54b16e;"></i>&nbsp; Inbound writes fail <strong>closed</strong>, not open — no token configured means no access.</div>
+    <div class="col-md-6 mb-3"><i class="fa fa-check-circle" style="color:#54b16e;"></i>&nbsp; The Inbound API Token is compared in <strong>constant time</strong> and never rendered in a plain field.</div>
+    <div class="col-md-6 mb-3"><i class="fa fa-check-circle" style="color:#54b16e;"></i>&nbsp; Outbound key and inbound token are <strong>two separate secrets</strong> — neither is ever sent to the other side.</div>
+    <div class="col-md-6 mb-3"><i class="fa fa-check-circle" style="color:#54b16e;"></i>&nbsp; A double-click on "Create on API" is serialized by a row lock — never two remote records for one product.</div>
+    <div class="col-md-6 mb-3"><i class="fa fa-check-circle" style="color:#54b16e;"></i>&nbsp; The retry queue stops at <strong>3 attempts</strong> per call — it will not hammer a dead endpoint forever.</div>
+    <div class="col-md-6 mb-3"><i class="fa fa-check-circle" style="color:#54b16e;"></i>&nbsp; One bad record in a bulk sync or pull is isolated — it never aborts the rest of the batch.</div>
+    <div class="col-md-6 mb-3"><i class="fa fa-check-circle" style="color:#54b16e;"></i>&nbsp; The audit log is <strong>read-only</strong> for ordinary users and scoped per company by a record rule.</div>
+    <div class="col-md-6 mb-3"><i class="fa fa-check-circle" style="color:#54b16e;"></i>&nbsp; A pull from the API never triggers an outbound call back — no infinite sync loops.</div>
+  </div>
+
+  <hr style="border-top: 2px solid #f0eef0; margin: 0 0 40px 0;"/>
+
+  <!-- ============================================================ SETTINGS TABLE ============================================================ -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-9 text-center">
+      <p class="mb-1" style="letter-spacing: 1.5px; font-size: 0.85rem; color: #e6a822; font-weight: 700;">SETTINGS</p>
+      <h2 style="color:#32383e; font-weight:700;">You stay in control</h2>
+      <p style="color:#6b6b6b;">Everything lives in Settings → General Settings → Product REST API CRUD Integration.</p>
+    </div>
+  </div>
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-11">
+      <table class="table table-sm table-bordered" style="font-size:0.95rem;">
+        <thead style="background:#714B67; color:#fff;">
+          <tr><th>Setting</th><th>What it controls</th><th>Default</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>REST API Base URL</td><td>The external API's collection endpoint</td><td><code>api.restful-api.dev</code> (demo)</td></tr>
+          <tr><td>Outbound API Key</td><td>Sent as <code>Authorization: Bearer</code> to the <em>external</em> API</td><td>empty (optional)</td></tr>
+          <tr><td>Request Timeout</td><td>Seconds to wait for the external API</td><td>15 (5–120)</td></tr>
+          <tr><td>Inbound API Token</td><td>Required of every caller of Odoo's own <code>/api/v1/products</code> writes</td><td>none — generate one</td></tr>
+          <tr><td>Auto-Create / Update / Delete</td><td>Automatic outbound sync on create / edit / delete</td><td>off</td></tr>
+          <tr><td>Auto-Pull</td><td>A 15-minute job that refreshes every synced product from the API</td><td>off</td></tr>
+          <tr><td>Keep API Logs (days)</td><td>Audit log retention; 0 keeps every row forever</td><td>30 days</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr style="border-top: 2px solid #f0eef0; margin: 0 0 40px 0;"/>
+
+  <!-- ============================================================ GET STARTED ============================================================ -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-9 text-center">
+      <p class="mb-1" style="letter-spacing: 1.5px; font-size: 0.85rem; color: #e6a822; font-weight: 700;">GET STARTED</p>
+      <h2 style="color:#32383e; font-weight:700;">Up and running in minutes</h2>
+    </div>
+  </div>
+  <div class="row mb-5">
+    <div class="col-md-3 mb-3 text-center"><div class="p-3 h-100 rounded shadow-sm" style="background:#f8f7fa;"><strong>1.</strong> Install the app<br/><span style="color:#6b6b6b; font-size:0.92rem;">from your Apps list</span></div></div>
+    <div class="col-md-3 mb-3 text-center"><div class="p-3 h-100 rounded shadow-sm" style="background:#f8f7fa;"><strong>2.</strong> Set your API URL<br/><span style="color:#6b6b6b; font-size:0.92rem;">and Test the connection</span></div></div>
+    <div class="col-md-3 mb-3 text-center"><div class="p-3 h-100 rounded shadow-sm" style="background:#f8f7fa;"><strong>3.</strong> Generate a token<br/><span style="color:#6b6b6b; font-size:0.92rem;">to secure the inbound API</span></div></div>
+    <div class="col-md-3 mb-3 text-center"><div class="p-3 h-100 rounded shadow-sm" style="background:#f8f7fa;"><strong>4.</strong> Turn on auto-sync<br/><span style="color:#6b6b6b; font-size:0.92rem;">or sync your catalog in bulk</span></div></div>
+  </div>
+
+  <hr style="border-top: 2px solid #f0eef0; margin: 0 0 40px 0;"/>
+
+  <!-- ============================================================ COMPATIBILITY ============================================================ -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-9 text-center">
+      <p class="mb-1" style="letter-spacing: 1.5px; font-size: 0.85rem; color: #e6a822; font-weight: 700;">COMPATIBILITY</p>
+      <h2 style="color:#32383e; font-weight:700;">Requirements</h2>
+    </div>
+  </div>
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-11">
+      <table class="table table-sm table-bordered" style="font-size:0.95rem;">
+        <tbody>
+          <tr><td style="width:30%;"><strong>Odoo version</strong></td><td>18.0 — Community &amp; Enterprise</td></tr>
+          <tr><td><strong>Depends on</strong></td><td><code>product</code>, <code>stock</code>, <code>bus</code> — all standard Odoo modules</td></tr>
+          <tr><td><strong>Extra Python packages</strong></td><td><code>requests</code> (already shipped with a standard Odoo install)</td></tr>
+          <tr><td><strong>Hosting</strong></td><td>On-premise or Odoo.sh, with outbound HTTPS access to the API you configure</td></tr>
+          <tr><td><strong>License / version</strong></td><td>LGPL-3 · 18.0.1.0.0</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <hr style="border-top: 2px solid #f0eef0; margin: 0 0 40px 0;"/>
+
+  <!-- ============================================================ DATA PRIVACY ============================================================ -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-10">
+      <div class="p-4 rounded shadow-sm" style="background:#fdf6e3; border-left:5px solid #e6a822;">
+        <h4 style="color:#714B67;"><i class="fa fa-shield"></i>&nbsp; Data Privacy &amp; Security</h4>
+        <p class="mb-2">
+          For every synchronized product, this module sends: product name, internal reference (SKU),
+          sales price, <strong>cost price</strong>, product type, category, barcode, active flag, the
+          Odoo database ID, and the company name — only to the <strong>outbound REST API URL you
+          configure</strong>. The default URL is a public demo service
+          (<code>api.restful-api.dev</code>) meant for testing only; review this list against your own
+          data-handling policy before pointing it at a production endpoint with real company data.
+        </p>
+        <p class="mb-0">
+          The module's own inbound endpoints are protected by a separate Inbound API Token, shown only
+          once in a copy dialog and compared in constant time. Inbound writes are refused until that
+          token exists, and the audit log is read-only for regular users and scoped per company.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ FAQ ============================================================ -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-9 text-center">
+      <p class="mb-1" style="letter-spacing: 1.5px; font-size: 0.85rem; color: #e6a822; font-weight: 700;">FAQ</p>
+      <h2 style="color:#32383e; font-weight:700;">Questions, answered</h2>
+    </div>
+  </div>
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-11">
+
+      <div class="mb-3"><p class="mb-1"><strong><i class="fa fa-question-circle" style="color:#714B67;"></i>&nbsp; What's the difference between the Outbound API Key and the Inbound API Token?</strong></p>
+      <p style="color:#6b6b6b;">The Outbound API Key is sent <em>to</em> your external API. The Inbound API Token is required <em>of</em> anyone calling Odoo's own <code>/api/v1/products</code>. They are two independent secrets; neither is ever sent to the other side.</p></div>
+
+      <div class="mb-3"><p class="mb-1"><strong><i class="fa fa-question-circle" style="color:#714B67;"></i>&nbsp; Does pausing a product really stop every call?</strong></p>
+      <p style="color:#6b6b6b;">Yes. While "Enable REST API Sync" is off, the product makes zero outbound calls, every manual button is blocked with a warning, and it is excluded from the inbound API's list and single-record endpoints.</p></div>
+
+      <div class="mb-3"><p class="mb-1"><strong><i class="fa fa-question-circle" style="color:#714B67;"></i>&nbsp; What happens if the remote record gets deleted on the external side?</strong></p>
+      <p style="color:#6b6b6b;">The next PUT gets a 404, and the module automatically falls back to a fresh POST, replacing the dead external ID — no manual re-registration needed.</p></div>
+
+      <div class="mb-3"><p class="mb-1"><strong><i class="fa fa-question-circle" style="color:#714B67;"></i>&nbsp; How many times does a failed call get retried?</strong></p>
+      <p style="color:#6b6b6b;">Up to 3 attempts, either from the scheduled retry queue or a manual click on Retry, after which the log row stays "Failed" instead of retrying forever.</p></div>
+
+      <div class="mb-3"><p class="mb-1"><strong><i class="fa fa-question-circle" style="color:#714B67;"></i>&nbsp; Can two people click "Create on API" on the same product at once?</strong></p>
+      <p style="color:#6b6b6b;">A database row lock serializes it: the first click registers the product, and the second is told it is already registered — never two remote records for one product.</p></div>
+
+      <div class="mb-3"><p class="mb-1"><strong><i class="fa fa-question-circle" style="color:#714B67;"></i>&nbsp; What data does this module send to my external API?</strong></p>
+      <p style="color:#6b6b6b;">Name, SKU, sales price, cost price, type, category, barcode, active flag, Odoo ID and company name — see the Data Privacy section above.</p></div>
+
+      <div class="mb-3"><p class="mb-1"><strong><i class="fa fa-question-circle" style="color:#714B67;"></i>&nbsp; Can I use my own REST API instead of the demo one?</strong></p>
+      <p style="color:#6b6b6b;">Yes — that is the point. Point the REST API Base URL at any endpoint that accepts the same JSON shape (or adapt your own endpoint to match); the demo URL is only a safe default for trying the module out.</p></div>
+
+      <div class="mb-3"><p class="mb-1"><strong><i class="fa fa-question-circle" style="color:#714B67;"></i>&nbsp; Will pulling data from the API ever trigger an outbound call back?</strong></p>
+      <p style="color:#6b6b6b;">No. Every pull writes to Odoo under a context flag that skips the outbound hooks, so GET can never cause a PUT.</p></div>
+
+      <div class="mb-3"><p class="mb-1"><strong><i class="fa fa-question-circle" style="color:#714B67;"></i>&nbsp; What happens if one product fails during a bulk sync or pull?</strong></p>
+      <p style="color:#6b6b6b;">Each product is processed in its own database savepoint. One failure — a conflicting barcode, say — is logged and skipped; it never aborts the rest of the batch.</p></div>
+
+      <div class="mb-3"><p class="mb-1"><strong><i class="fa fa-question-circle" style="color:#714B67;"></i>&nbsp; Is the audit log safe for a multi-company database?</strong></p>
+      <p style="color:#6b6b6b;">Yes — a record rule scopes every row to the companies the current user can access, and the log itself is read-only for anyone who isn't a product manager.</p></div>
+
+    </div>
+  </div>
+
+  <hr style="border-top: 2px solid #f0eef0; margin: 0 0 40px 0;"/>
+
+  <!-- ============================================================ CHANGELOG ============================================================ -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-9 text-center">
+      <p class="mb-1" style="letter-spacing: 1.5px; font-size: 0.85rem; color: #e6a822; font-weight: 700;">CHANGELOG</p>
+      <h2 style="color:#32383e; font-weight:700;">What's new</h2>
+    </div>
+  </div>
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-9">
+      <p><strong>18.0.1.0.0</strong> — Initial release</p>
+      <ul style="color:#6b6b6b;">
+        <li>Full outbound CRUD (POST / GET / PUT / DELETE) with per-product pause and 404 self-heal.</li>
+        <li>Secured inbound REST API (<code>/api/v1/products</code>) with its own generated token.</li>
+        <li>Audit log with list, form and graph views, a 3-attempt retry queue, and configurable retention.</li>
+        <li>Bulk sync and pull, from Settings and from the product list.</li>
+        <li>Multi-company record rule and read-only access for the audit log.</li>
+        <li>79 automated tests covering outbound sync, the inbound API, retries, permissions and multi-company isolation.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ============================================================ AUTHOR ============================================================ -->
+  <div class="row justify-content-center mb-5">
+    <div class="col-lg-10">
+      <div class="p-4 rounded shadow-sm text-center" style="background:#f8f7fa;">
+        <p class="mb-1" style="letter-spacing: 1.5px; font-size: 0.85rem; color: #e6a822; font-weight: 700;">AUTHOR</p>
+        <h3 style="color:#32383e; font-weight:700;">Built by</h3>
+        <p style="color:#6b6b6b;">Connect for free customizations, collaboration, or explore more Odoo 18 apps from the same author.</p>
+
+        <div class="d-flex justify-content-center mb-3">
+          <div style="width:72px; height:72px; border-radius:50%; background:linear-gradient(135deg,#7b4db8,#c84fb0); color:#fff; display:flex; align-items:center; justify-content:center; font-size:1.6rem; font-weight:700;">GU</div>
+        </div>
+        <h5 style="font-weight:700;">Gardas Udaykiran</h5>
+        <p class="mb-3" style="color:#6b6b6b; max-width:560px; margin-left:auto; margin-right:auto;">
+          I build and publish open-source Odoo 18 apps — contacts enrichment, Point of Sale tools, login
+          security, and REST API integrations. All of them are on the Odoo Apps Store and in one GitHub
+          repository.
+        </p>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+          <a href="https://apps.odoo.com/apps/browse?repo_maintainer_id=1184648" class="btn" style="background:linear-gradient(135deg,#7b4db8,#c84fb0); color:#fff; padding:10px 20px; border-radius:6px;"><i class="fa fa-th-large"></i>&nbsp; All my Odoo apps</a>
+          <a href="mailto:gardasudaykiran2001@gmail.com?subject=Product%20Catalog%20REST%20API%20CRUD%20-%20customization%20request" class="btn" style="background:#15998a; color:#fff; padding:10px 20px; border-radius:6px;"><i class="fa fa-envelope"></i>&nbsp; Email for Customization</a>
+        </div>
+        <div class="row justify-content-center">
+          <div class="col-md-5 mb-2">
+            <div class="p-2 rounded border text-start" style="background:#fff;">
+              <div style="font-size:0.78rem; letter-spacing:1px; color:#9b9b9b;">GITHUB REPOSITORY</div>
+              <div><i class="fa fa-github"></i>&nbsp; github.com/udaykiran712/uday_odoo_apps</div>
+            </div>
+          </div>
+          <div class="col-md-5 mb-2">
+            <div class="p-2 rounded border text-start" style="background:#fff;">
+              <div style="font-size:0.78rem; letter-spacing:1px; color:#9b9b9b;">LINKEDIN PROFILE</div>
+              <div><i class="fa fa-linkedin-square"></i>&nbsp; linkedin.com/in/udaykirangardas</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ OTHER APPS ============================================================ -->
+  <div class="row justify-content-center mb-4">
+    <div class="col-lg-9 text-center">
+      <h3 style="color:#32383e; font-weight:700;">More apps by Gardas Udaykiran</h3>
+    </div>
+  </div>
+  <div class="row mb-5">
+    <div class="col-md-6 mb-3">
+      <a href="https://apps.odoo.com/apps/modules/18.0/gu_email_otp_login" style="text-decoration:none; color:inherit;">
+        <div class="p-3 h-100 rounded shadow-sm border" style="background:#fff;">
+          <strong style="color:#714B67;"><i class="fa fa-lock"></i>&nbsp; Email OTP Login</strong>
+          <p class="mb-0 mt-1" style="color:#6b6b6b; font-size:0.95rem;">Password-less login for Odoo — users sign in with a one-time code sent to their email.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-6 mb-3">
+      <a href="https://apps.odoo.com/apps/modules/18.0/partner_logo_enrichment" style="text-decoration:none; color:inherit;">
+        <div class="p-3 h-100 rounded shadow-sm border" style="background:#fff;">
+          <strong style="color:#714B67;"><i class="fa fa-building-o"></i>&nbsp; Partner Logo Enrichment (Logo.dev)</strong>
+          <p class="mb-0 mt-1" style="color:#6b6b6b; font-size:0.95rem;">Automatically fetches and sets partner company logos from Logo.dev using the website or email domain.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-6 mb-3">
+      <a href="https://apps.odoo.com/apps/modules/18.0/pos_product_stock_price_display" style="text-decoration:none; color:inherit;">
+        <div class="p-3 h-100 rounded shadow-sm border" style="background:#fff;">
+          <strong style="color:#714B67;"><i class="fa fa-shopping-cart"></i>&nbsp; POS Product Stock &amp; Price Display</strong>
+          <p class="mb-0 mt-1" style="color:#6b6b6b; font-size:0.95rem;">Shows real-time, location-specific stock and formatted price on the POS product card, with an out-of-stock blocker.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-6 mb-3">
+      <a href="https://apps.odoo.com/apps/modules/18.0/pos_access_restriction" style="text-decoration:none; color:inherit;">
+        <div class="p-3 h-100 rounded shadow-sm border" style="background:#fff;">
+          <strong style="color:#714B67;"><i class="fa fa-user-circle-o"></i>&nbsp; POS User Access Restriction</strong>
+          <p class="mb-0 mt-1" style="color:#6b6b6b; font-size:0.95rem;">Restricts POS users to specific shops or registers, enforced by record rules.</p>
+        </div>
+      </a>
+    </div>
+    <div class="col-md-6 mb-3">
+      <a href="https://apps.odoo.com/apps/modules/18.0/pos_auto_lot_fefo_selection" style="text-decoration:none; color:inherit;">
+        <div class="p-3 h-100 rounded shadow-sm border" style="background:#fff;">
+          <strong style="color:#714B67;"><i class="fa fa-cubes"></i>&nbsp; POS Auto Lot/Serial Selection (FEFO/FIFO)</strong>
+          <p class="mb-0 mt-1" style="color:#6b6b6b; font-size:0.95rem;">Automatically assigns the oldest lot or serial number in POS, with no popup interruptions.</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- ============================================================ FOOTER ============================================================ -->
+  <div class="row justify-content-center">
+    <div class="col-lg-10 text-center p-4 rounded" style="background:#714B67; color:#ffffff;">
+      <img src="icon.png" alt="Product REST API CRUD icon" style="width:56px; height:56px; border-radius:12px;" class="mb-2"/>
+      <p class="mb-1">Product Catalog REST API Full CRUD Synchronizer · v18.0.1.0.0 · LGPL-3</p>
+      <p class="mb-0" style="opacity:0.85;">© Gardas Udaykiran — built for real production use.</p>
+    </div>
+  </div>
+
+</section>

@@ -1,0 +1,188 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- ============================================================ -->
+    <!-- List                                                          -->
+    <!-- ============================================================ -->
+    <record id="product_rest_api_log_view_list" model="ir.ui.view">
+        <field name="name">product.rest.api.log.view.list</field>
+        <field name="model">product.rest.api.log</field>
+        <field name="arch" type="xml">
+            <list string="REST API Logs" create="0" edit="0"
+                  decoration-danger="state == 'failed'" decoration-muted="state == 'retried'">
+                <field name="create_date" string="Timestamp"/>
+                <field name="product_name"/>
+                <field name="direction" widget="badge" optional="show"
+                       decoration-primary="direction == 'outbound'"
+                       decoration-info="direction == 'inbound'"/>
+                <field name="method" widget="badge"
+                       decoration-success="method == 'POST'"
+                       decoration-info="method == 'GET'"
+                       decoration-warning="method == 'PUT'"
+                       decoration-danger="method == 'DELETE'"/>
+                <field name="external_id" optional="hide"/>
+                <field name="endpoint_url" optional="hide"/>
+                <field name="response_status"/>
+                <field name="duration_ms" string="Latency (ms)" sum="Total"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'success'"
+                       decoration-danger="state == 'failed'"
+                       decoration-info="state == 'pending'"
+                       decoration-muted="state == 'retried'"/>
+                <field name="retry_count" optional="hide"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <button name="action_retry" type="object" string="Retry" icon="fa-repeat"
+                        invisible="state != 'failed' or direction != 'outbound'"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Form                                                          -->
+    <!-- ============================================================ -->
+    <record id="product_rest_api_log_view_form" model="ir.ui.view">
+        <field name="name">product.rest.api.log.view.form</field>
+        <field name="model">product.rest.api.log</field>
+        <field name="arch" type="xml">
+            <form string="REST API Log" create="0" edit="0">
+                <header>
+                    <button name="action_retry" type="object" string="Retry This Call" class="btn-primary"
+                            icon="fa-repeat" invisible="state != 'failed' or direction != 'outbound'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,success,failed"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-danger" role="alert" invisible="state != 'failed'">
+                        <strong><i class="fa fa-exclamation-triangle" role="img" aria-label="Error"/> This call failed.</strong>
+                        <div class="font-monospace small text-break mt-1" style="white-space: pre-wrap;">
+                            <field name="error_message" nolabel="1"/>
+                        </div>
+                    </div>
+                    <div class="alert alert-secondary" role="status" invisible="state != 'retried'">
+                        This failed call was superseded by a newer attempt (see the product's API logs).
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="display_name"/></h1>
+                    </div>
+                    <group>
+                        <group string="Request">
+                            <field name="product_tmpl_id"/>
+                            <field name="product_name"/>
+                            <field name="direction" widget="badge"
+                                   decoration-primary="direction == 'outbound'"
+                                   decoration-info="direction == 'inbound'"/>
+                            <field name="method" widget="badge"
+                                   decoration-success="method == 'POST'"
+                                   decoration-info="method == 'GET'"
+                                   decoration-warning="method == 'PUT'"
+                                   decoration-danger="method == 'DELETE'"/>
+                            <field name="endpoint_url" widget="url"/>
+                            <field name="external_id"/>
+                        </group>
+                        <group string="Result">
+                            <field name="create_date" string="Timestamp"/>
+                            <field name="response_status"/>
+                            <field name="duration_ms"/>
+                            <field name="retry_count"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Request JSON" name="request">
+                            <div class="font-monospace small border rounded bg-light p-2"
+                                 style="white-space: pre-wrap; max-height: 480px; overflow: auto;">
+                                <field name="request_payload" nolabel="1" placeholder="No request body."/>
+                            </div>
+                        </page>
+                        <page string="Response JSON" name="response">
+                            <div class="font-monospace small border rounded bg-light p-2"
+                                 style="white-space: pre-wrap; max-height: 480px; overflow: auto;">
+                                <field name="response_body" nolabel="1" placeholder="No response body."/>
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Search                                                        -->
+    <!-- ============================================================ -->
+    <record id="product_rest_api_log_view_search" model="ir.ui.view">
+        <field name="name">product.rest.api.log.view.search</field>
+        <field name="model">product.rest.api.log</field>
+        <field name="arch" type="xml">
+            <search string="Search REST API Logs">
+                <field name="product_name"/>
+                <field name="product_tmpl_id"/>
+                <field name="external_id"/>
+                <field name="endpoint_url"/>
+                <separator/>
+                <filter string="Today" name="today"
+                        domain="[('create_date', '&gt;=', context_today().strftime('%Y-%m-%d 00:00:00'))]"/>
+                <filter string="Last 7 Days" name="last_7_days"
+                        domain="[('create_date', '&gt;=', (context_today() - relativedelta(days=7)).strftime('%Y-%m-%d 00:00:00'))]"/>
+                <separator/>
+                <filter string="Failed" name="failed" domain="[('state', '=', 'failed')]"/>
+                <filter string="Success" name="success" domain="[('state', '=', 'success')]"/>
+                <filter string="Retried" name="retried" domain="[('state', '=', 'retried')]"/>
+                <separator/>
+                <filter string="HTTP 4xx" name="http_4xx" domain="[('response_status', '&gt;=', 400), ('response_status', '&lt;', 500)]"/>
+                <filter string="HTTP 5xx" name="http_5xx" domain="[('response_status', '&gt;=', 500)]"/>
+                <filter string="Network Errors (no answer)" name="http_0" domain="[('response_status', '=', 0)]"/>
+                <separator/>
+                <filter string="Outbound (Odoo → API)" name="outbound" domain="[('direction', '=', 'outbound')]"/>
+                <filter string="Inbound (API → Odoo)" name="inbound" domain="[('direction', '=', 'inbound')]"/>
+                <separator/>
+                <filter string="POST" name="m_post" domain="[('method', '=', 'POST')]"/>
+                <filter string="GET" name="m_get" domain="[('method', '=', 'GET')]"/>
+                <filter string="PUT" name="m_put" domain="[('method', '=', 'PUT')]"/>
+                <filter string="DELETE" name="m_delete" domain="[('method', '=', 'DELETE')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Product" name="group_product" context="{'group_by': 'product_name'}"/>
+                    <filter string="HTTP Method" name="group_method" context="{'group_by': 'method'}"/>
+                    <filter string="Status" name="group_state" context="{'group_by': 'state'}"/>
+                    <filter string="Direction" name="group_direction" context="{'group_by': 'direction'}"/>
+                    <filter string="HTTP Status Code" name="group_http" context="{'group_by': 'response_status'}"/>
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"
+                            groups="base.group_multi_company"/>
+                    <filter string="Day" name="group_day" context="{'group_by': 'create_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Graph                                                         -->
+    <!-- ============================================================ -->
+    <record id="product_rest_api_log_view_graph" model="ir.ui.view">
+        <field name="name">product.rest.api.log.view.graph</field>
+        <field name="model">product.rest.api.log</field>
+        <field name="arch" type="xml">
+            <graph string="REST API Calls" type="bar" stacked="True">
+                <field name="create_date" interval="day"/>
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <!-- ============================================================ -->
+    <!-- Action + menu                                                 -->
+    <!-- ============================================================ -->
+    <record id="product_rest_api_log_action" model="ir.actions.act_window">
+        <field name="name">Product REST API Logs</field>
+        <field name="res_model">product.rest.api.log</field>
+        <field name="view_mode">list,form,graph</field>
+        <field name="search_view_id" ref="product_rest_api_log_view_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No REST API call logged yet</p>
+            <p>Every POST, GET, PUT and DELETE made by (or to) Odoo for a product is recorded here with its
+                JSON payload, HTTP status and latency.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_product_rest_api_logs"
+              name="REST API Logs"
+              parent="stock.menu_product_in_config_stock"
+              action="product_rest_api_log_action"
+              sequence="90"/>
+</odoo>

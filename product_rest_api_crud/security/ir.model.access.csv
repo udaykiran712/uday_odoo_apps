@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_product_rest_api_log_user,product.rest.api.log.user,model_product_rest_api_log,base.group_user,1,0,0,0
+access_product_rest_api_log_manager,product.rest.api.log.manager,model_product_rest_api_log,product.group_product_manager,1,0,0,1
