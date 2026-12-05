@@ -16,7 +16,7 @@ This module enhances the standard Odoo 18 Point of Sale product grid by
 enriching each Product Card with additional, at-a-glance information that
 cashiers need while ringing up a sale.
     """,
-    'author': 'Gardas Uday Kiran',
+    'author': 'Gardas Udaykiran',
     'website': 'https://www.linkedin.com/in/udaykirangardas/',
     'license': 'LGPL-3',
     'depends': [

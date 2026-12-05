@@ -7,7 +7,7 @@
     'summary': 'Two-way REST API sync (POST, GET, PUT, DELETE) for the product catalog, '
                'with audit logs, retry queue and secure inbound endpoints.',
     'author': 'Gardas Uday Kiran',
-    'maintainer': 'Gardas Uday Kiran',
+    'maintainer': 'Gardas Udaykiran',
     'website': 'https://www.linkedin.com/in/udaykirangardas',
     'license': 'LGPL-3',
     'depends': ['product', 'stock', 'bus'],
